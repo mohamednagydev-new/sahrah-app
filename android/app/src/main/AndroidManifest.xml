@@ -102,6 +102,7 @@
                 <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/prizes" />
                 <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/how-to-play" />
                 <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/dorak" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/fun" />
             </intent-filter>
         </activity>
 
