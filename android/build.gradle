@@ -21,6 +21,9 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        // 2.2: AdMob mediation adapters that are not on Maven Central (Pangle, Mintegral)
+        maven { url 'https://artifact.bytedance.com/repository/pangle/' }
+        maven { url 'https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea' }
     }
 }
 

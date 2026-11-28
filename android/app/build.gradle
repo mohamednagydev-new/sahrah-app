@@ -11,7 +11,7 @@ android {
         // Codemagic's build number + 100 (10 Nov 2026: Play had already used 8, a code can never be reused; +100 keeps every build above all old uploads)
         // 1.7: never below 110 (1.6 went out as 109 = build 9 + 100); 1.8: never below 111 (1.7 used 110 or more); 1.9, 2.0: same rule
         versionCode Math.max(111, Integer.parseInt(System.getenv("BUILD_NUMBER") ?: "1") + 100)
-        versionName "2.1"
+        versionName "2.2"
         // 1.6: Facebook SDK (install + app-open events for the Meta App Promotion campaign). The app id is public; the client token
         // comes from the Codemagic environment variable FB_CLIENT_TOKEN (never committed)
         resValue "string", "facebook_app_id", "1909940596360916"
@@ -67,6 +67,14 @@ dependencies {
     // 2.1 (owner 16 Nov 2026, RT5): Firebase Analytics, so Google Ads can optimise the app campaign for «first_game_done» (a phone's
     // first finished game) instead of installs. Same Firebase project as push (google-services.json); one event sent from the page.
     implementation 'com.google.firebase:firebase-analytics:23.0.0'
+    // 2.2 (owner 28 Nov 2026: «fill the gap about the ads»): AdMob MEDIATION adapters. More than half of our ad requests came back
+    // empty (27 Nov: 933 asked, 443 shown). AdMob now asks these networks too (bidding) and shows the best paying one; nothing in the
+    // page changes. Each network does nothing until it is set up in the AdMob console (RELEASE-2.2.md has the owner's steps).
+    implementation 'com.google.ads.mediation:applovin:13.7.0.0'
+    implementation 'com.google.ads.mediation:unity:4.22.0.0'
+    implementation 'com.google.ads.mediation:facebook:6.22.1.0'
+    implementation 'com.google.ads.mediation:pangle:8.4.0.5.0'
+    implementation 'com.google.ads.mediation:mintegral:17.2.21.0'
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
