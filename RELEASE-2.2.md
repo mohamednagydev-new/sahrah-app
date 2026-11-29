@@ -5,9 +5,9 @@ Owner 28 Nov 2026: «fill the gap about the ads, with network». On 27 Nov the a
 networks through AdMob bidding, and the best paying ad wins. The page (lib/ads.ts) is unchanged: same placements, same caps,
 same «ads never block» rules.
 
-1. Adapters (android/app/build.gradle): AppLovin 13.7.0.0, Unity 4.22.0.0, Meta Audience Network 6.22.1.0, Pangle 8.4.0.5.0,
-   Mintegral 17.2.21.0 (play-services-ads 25.5 via the AdMob plugin). Pangle + Mintegral repositories in android/build.gradle.
-   An adapter does nothing until its network is switched on in the AdMob console, so 2.2 is safe to ship before the setup.
+1. Adapters (android/app/build.gradle): **Unity 4.22.0.0 and Mintegral 17.2.21.0 only** (owner 29 Nov 2026: start with two, lighter app;
+   AppLovin, Meta and Pangle taken out, easy to add back in a later version). play-services-ads 25.5 via the AdMob plugin.
+   Partners with no SDK (Index Exchange, PubMatic, Adagio) need no adapter: they are accepted inside AdMob.
 2. Also in 2.2: App Links for /fun (2f16922).
 3. Version: versionName 2.2, user agent `SahrahApp/2.2`.
 
@@ -15,11 +15,12 @@ Not compiled locally (Codemagic builds it). Check after install: an end-of-game 
 ad still gives the reward.
 
 ## The owner's steps (once, ~1 hour in total)
-A. Free publisher accounts, add the Android app (package `online.geddo.sahrah`, Play link) in each:
-   AppLovin MAX dashboard · Unity Ads (Unity Grow) · Meta Business → Monetization Manager (Audience Network) · Pangle · Mintegral.
-B. AdMob → Mediation → «Create mediation group» × 2 (Interstitial, Rewarded), platform Android, add our existing ad units
-   (including the image-only unit) → under **Bidding** «Add ad source» for each network → AdMob asks for that network's IDs
-   (app ID / placement ID / SDK key from step A) → Save. Use bidding only (no waterfall lines with fixed eCPM).
+A. No account needed: AdMob → Mediation → Bidding sources → «Set up ad source» → Index Exchange, PubMatic, Adagio: accept each agreement
+   (approval about 2 working days).
+B. Free accounts: Unity (Unity Grow / Monetization) and Mintegral; add the Android app there (package `online.geddo.sahrah`). Then in
+   AdMob: Bidding sources → Set up ad source for both, and «Create mediation group» × 2 (Interstitial, Rewarded), Android, our existing ad
+   units (with the image-only one) → Bidding ad sources → Add ad source for each → paste that network's IDs → Save. Bidding only.
+   Also AdMob → Privacy & messaging: add the partners to the ad-partner lists.
 C. Each network shows its app-ads.txt lines → send them to Claude to add to https://sahrah.geddo.online/app-ads.txt.
 D. Codemagic → build 2.2 → Play Console: internal test, then production. Data safety: «Device or other IDs» for advertising is
    already declared; add the new ad partners if Play asks.

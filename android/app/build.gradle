@@ -70,10 +70,9 @@ dependencies {
     // 2.2 (owner 28 Nov 2026: «fill the gap about the ads»): AdMob MEDIATION adapters. More than half of our ad requests came back
     // empty (27 Nov: 933 asked, 443 shown). AdMob now asks these networks too (bidding) and shows the best paying one; nothing in the
     // page changes. Each network does nothing until it is set up in the AdMob console (RELEASE-2.2.md has the owner's steps).
-    implementation 'com.google.ads.mediation:applovin:13.7.0.0'
+    // Owner 29 Nov 2026: only Unity + Mintegral to start (lighter app). Later, if needed: applovin:13.7.0.0, facebook:6.22.1.0,
+    // pangle:8.4.0.5.0 (its repository: https://artifact.bytedance.com/repository/pangle/).
     implementation 'com.google.ads.mediation:unity:4.22.0.0'
-    implementation 'com.google.ads.mediation:facebook:6.22.1.0'
-    implementation 'com.google.ads.mediation:pangle:8.4.0.5.0'
     implementation 'com.google.ads.mediation:mintegral:17.2.21.0'
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
