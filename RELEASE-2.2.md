@@ -8,7 +8,9 @@ same «ads never block» rules.
 1. Adapters (android/app/build.gradle): **Unity 4.22.0.0 and Mintegral 17.2.21.0 only** (owner 29 Nov 2026: start with two, lighter app;
    AppLovin, Meta and Pangle taken out, easy to add back in a later version). play-services-ads 25.5 via the AdMob plugin.
    Partners with no SDK (Index Exchange, PubMatic, Adagio) need no adapter: they are accepted inside AdMob.
-2. Also in 2.2: App Links for /fun (2f16922).
+2. Also in 2.2 (owner 30 Nov: every link and notification opens the app): App Links for /fun /news /shop /account /study /draw-live /i/ /first
+   /rate /my-cats /kg /quiz, and a tapped notification opens its page at once when the app was closed (MainActivity openPush). Check on a phone:
+   app closed → tap a notification → its page; app open in a room → tap the «دخل! ارجع نبدأ» notification → no reload.
 3. Version: versionName 2.2, user agent `SahrahApp/2.2`.
 
 Not compiled locally (Codemagic builds it). Check after install: an end-of-game ad still shows and closes normally; a reward

@@ -25,6 +25,7 @@ import com.getcapacitor.WebViewListener;
 import java.util.ArrayList;
 
 /**
+ * 2.2: a tapped notification opens its page at once, also when the app was closed (openPush).
  * 2.0: the web view stops drawing while the screen is covered (an AdMob full-screen ad on top, app in the background, screen
  *      off) and the page hears about low memory (Play: GPU-driver crashes and «Unresponsive GPU» ANRs; see pauseWeb).
  * 1.8: the Facebook SDK starts after the first page (or 3 s), off the main thread (FacebookStart), not at process start.
@@ -43,6 +44,8 @@ public class MainActivity extends BridgeActivity {
   private boolean pageShown = false;
   /** this start opened a shared link: never replace it with the install-source URL */
   private boolean openedLink = false;
+  /** 2.2: this start opened a notification's page (the same rule) */
+  private boolean openedPush = false;
 
   /** 2.0: this activity called webView.onPause() (stopped, or an AdMob ad screen covers it) and has not resumed it yet */
   private boolean webPaused = false;
@@ -97,7 +100,7 @@ public class MainActivity extends BridgeActivity {
 
     // the launch link itself was already opened: BridgeActivity.load() hands the launch intent to onNewIntent (before 1.7 it was
     // opened a second time from here)
-    openedLink = isOurLink(getIntent());
+    openedLink = isOurLink(getIntent()) || openedPush;
 
     // 1.7: install source. Known from an earlier start and not handed over yet → this start's first load carries it.
     if (!openedLink) {
@@ -244,8 +247,39 @@ public class MainActivity extends BridgeActivity {
 
   @Override
   protected void onNewIntent(Intent intent) {
+    // 2.2: a tapped notification opens its own page at once. Until 2.1 only the page's listener did it, and the page may add it only
+    // inside a tap (31 Oct 2026 crash rule), so a closed app stood on home until the first tap. Taken off the intent, so that listener
+    // doesn't open the page a second time.
+    String push = pushPath(intent);
+    if (push != null) { openedPush = true; intent.removeExtra(PUSH_ID); }
     super.onNewIntent(intent);
-    openLink(intent);
+    if (!openLink(intent) && push != null) openPush(push);
+  }
+
+  private static final String PUSH_ID = "google.message_id";
+
+  /** 2.2: the page of a tapped notification (packages/db fcm.ts data.url: a path of the site), or null */
+  private static String pushPath(Intent intent) {
+    try {
+      Bundle x = intent != null ? intent.getExtras() : null;
+      if (x == null || !x.containsKey(PUSH_ID)) return null;
+      String url = x.getString("url");
+      if (url == null || url.length() > 500 || !url.startsWith("/") || url.startsWith("//")) return null;
+      Uri u = Uri.parse("https://sahrah.geddo.online" + url);
+      String p = u.getPath();
+      if (!"sahrah.geddo.online".equals(u.getHost()) || p == null) return null;
+      return p.equals("/api") || p.startsWith("/api/") || p.equals("/admin") || p.startsWith("/admin/") ? null : url;
+    } catch (Throwable t) { return null; }
+  }
+
+  private void openPush(String path) {
+    final String go = "https://sahrah.geddo.online" + path;
+    if (bridge == null || bridge.getWebView() == null) return;
+    bridge.getWebView().post(() -> {
+      if (bridge == null || bridge.getWebView() == null) return;
+      // already on that page (a friend's room): just in front, no reload
+      if (!go.equals(bridge.getWebView().getUrl())) bridge.getWebView().loadUrl(go);
+    });
   }
 
   private static boolean isOurLink(Intent intent) {
