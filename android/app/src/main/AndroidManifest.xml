@@ -103,6 +103,17 @@
                 <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/how-to-play" />
                 <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/dorak" />
                 <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/fun" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/quiz" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/kg" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/my-cats" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/rate" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/first" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/i/" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/draw-live" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/study" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/account" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/shop" />
+                <data android:scheme="https" android:host="sahrah.geddo.online" android:pathPrefix="/news" />
             </intent-filter>
         </activity>
 
