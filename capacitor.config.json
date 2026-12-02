@@ -11,7 +11,7 @@
     "iosScheme": "https",
     "allowNavigation": ["sahrah.geddo.online"]
   },
-  "ios": { "scheme": "Sahrah", "contentInset": "never" },
+  "ios": { "scheme": "App", "contentInset": "never" },
   "android": { "allowMixedContent": false },
   "plugins": {
     "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#120d24", "showSpinner": false },

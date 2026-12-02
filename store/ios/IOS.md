@@ -109,6 +109,30 @@ To take them again: `RAWDIR=raw-ios-2612 IOS=1 APPV=2.2 node capture.mjs https:/
 - **Account deletion**: in the app («حسابي» → «امسح حسابي») + https://sahrah.geddo.online/delete-account
 
 ## F. What must change in the app before the first iPhone submission (code later, after the owner's OK)
+
+**Native side done on branch `ios-1` (2 Dec 2026, not compiled: no Mac here; the first Codemagic build is the compile check):**
+- Sign in with Apple: local plugin `ios/App/App/AppleSignInPlugin.swift`, registered by `MainViewController.swift`. The web calls
+  `window.Capacitor.Plugins.AppleSignIn.authorize()` inside a tap → `{ identityToken, user, email, givenName, familyName,
+  authorizationCode }` (email/names only on the first sign-in of that Apple ID, else null); rejects with code `cancel` / `error`.
+  The server must check the token with audience `online.geddo.sahrah` (the app), not the web Services ID.
+- `App.entitlements`: Sign in with Apple, `aps-environment` production, Associated Domains `applinks:` + `webcredentials:`
+  sahrah.geddo.online. A shared https://sahrah.geddo.online/... link opens that page inside the app's web view (like Android).
+- Push: Firebase Messaging (SPM package of the Xcode project, `firebase-ios-sdk` 12.x) + GoogleService-Info.plist in the build;
+  the APNs token goes to Firebase and the FCM token string to the web's `registration` event, so the server sends through FCM
+  as on Android. Nothing native starts at launch except `FirebaseApp.configure()` (reads the plist only).
+- Info.plist: camera, photo library and save-photo texts in Arabic, Google's 50 AdMob SKAdNetwork ids, Arabic as the app's
+  language (CFBundleDevelopmentRegion `ar`). Version 1.0.0 (build number = TestFlight latest + 1 by Codemagic).
+- External links (WhatsApp etc.) already leave the web view: Capacitor iOS opens any page outside sahrah.geddo.online with the
+  system (no WKAppBoundDomains, `limitsNavigationsToAppBoundDomains` not needed).
+
+**Still waiting (owner / web):**
+- **APNs key → Firebase:** Firebase → Project settings → Cloud Messaging → Apple app `online.geddo.sahrah` → upload the APNs `.p8`
+  (+ Key ID, Team ID 8G22454GKU). Until then the iPhone shows the permission prompt but gets no token (`registrationError`).
+- **AdMob iOS ids** (A.6): Info.plist `GADApplicationIdentifier` is still Google's TEST id; replace it + the web's iOS units.
+- **`/.well-known/apple-app-site-association`** on the site (web deploy): `applinks` with the same paths as the Android list,
+  and `webcredentials` for app id `8G22454GKU.online.geddo.sahrah`. Without it links open in Safari, nothing breaks.
+- The web side of items 1–3 (Apple button, hiding Google Play mentions on iPhone, prize rules line).
+
 Apple checks these and Google doesn't. Each one is a common reason for rejection.
 1. **Sign in with Apple (4.8):** we offer Google sign-in, so an «كمّل بآبل» button is required (web + app). This is the biggest piece.
 2. **No mention of Google Play / Android inside the iPhone app (2.3.10).** Today the app shows these to iPhone users in the app:

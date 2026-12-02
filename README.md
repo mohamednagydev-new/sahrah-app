@@ -11,7 +11,11 @@ PULSE (`F:\FIT_IT`). Every web deploy updates the app; the stores only see a new
   PushNotifications (Firebase phone notifications) since 1.2. InAppReview (Google Play in-app rating) since 1.5. What changed and
   how to release: `RELEASE-1.1.md`, `RELEASE-1.2.md`, `RELEASE-1.5.md`, `RELEASE-1.6.md`, `RELEASE-1.7.md` (R8, install source,
   renderer-crash recovery, mic-only web permissions, FCM waits for the web).
-- `android/app/google-services.json` (Firebase project `sahrah-3cea2`) must be committed: Codemagic builds from git, and
+- iOS (first App Store version 1.0.0, branch `ios-1`): the same plugins plus a local **AppleSignIn** plugin
+  (`ios/App/App/AppleSignInPlugin.swift`, registered in `MainViewController.swift`), push through Firebase Messaging (FCM tokens,
+  like Android; package `firebase-ios-sdk` is added to the Xcode project itself because `npx cap sync` rewrites
+  `CapApp-SPM/Package.swift`), entitlements in `ios/App/App/App.entitlements`. Status and owner steps: `store/ios/IOS.md` section F.
+- `android/app/google-services.json` and `ios/App/App/GoogleService-Info.plist` (Firebase project `sahrah-3cea2`) must be committed: Codemagic builds from git, and
   without it the build skips the Google services plugin and notifications never arrive. It is not a secret.
 - `www/offline.html` is the «مفيش إنترنت» screen; `assets/` holds the icon/splash sources (`npm run assets` regenerates).
 
