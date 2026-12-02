@@ -1,5 +1,7 @@
 import UIKit
 import Capacitor
+import FirebaseCore
+import FirebaseMessaging
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -7,8 +9,42 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // iOS 1.0: Firebase (project sahrah-3cea2) only for FCM push tokens: the server sends every notification through FCM, as on
+        // Android. configure() only reads GoogleService-Info.plist; it asks for nothing and touches no notification API, so it is safe
+        // at launch (also before the APNs key is uploaded in Firebase). Skipped if the plist is ever missing (configure() would crash).
+        if FirebaseApp.app() == nil,
+           Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
+            FirebaseApp.configure()
+        }
         return true
+    }
+
+    // iOS 1.0: push registration (the web calls PushNotifications.register() inside a tap). Apple gives an APNs device token; the
+    // server needs an FCM token, so the APNs token goes to Firebase and the FCM token STRING goes to the Capacitor plugin, which
+    // hands it to the web as the 'registration' event (FirebaseAppDelegateProxyEnabled = NO in Info.plist: forwarded by hand here).
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        guard FirebaseApp.app() != nil else {
+            NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications,
+                                            object: NSError(domain: "SahrahPush", code: 1,
+                                                            userInfo: [NSLocalizedDescriptionKey: "Firebase is not configured"]))
+            return
+        }
+        Messaging.messaging().apnsToken = deviceToken
+        Messaging.messaging().token { token, error in
+            if let error = error {
+                NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+            } else if let token = token, !token.isEmpty {
+                NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: token)
+            } else {
+                NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications,
+                                                object: NSError(domain: "SahrahPush", code: 2,
+                                                                userInfo: [NSLocalizedDescriptionKey: "No FCM token"]))
+            }
+        }
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
     }
 
     func applicationWillResignActive(_ application: UIApplication) {
