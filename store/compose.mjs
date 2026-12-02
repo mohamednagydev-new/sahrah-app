@@ -6,8 +6,26 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const IOS = process.env.IOS === '1';   // iPhone 6.7": 1290×2796, raw shots from raw-ios/
-const W = IOS ? 1290 : 1080, H = IOS ? 2796 : 1920, RAW = IOS ? 'raw-ios' : 'raw', OUT = IOS ? 'ios' : 'android';
-const SET = [
+const W = IOS ? 1290 : 1080, H = IOS ? 2796 : 1920, RAW = process.env.RAWDIR || (IOS ? 'raw-ios' : 'raw'), OUT = process.env.OUTDIR || (IOS ? 'ios' : 'android');
+const IOS2 = process.argv[2] === 'ios2';   // App Store set 2 Dec 2026: RAWDIR=raw-ios-2612 OUTDIR=ios-2612 IOS=1 node compose.mjs ios2
+const GAMES = IOS2 || process.argv[2] === 'games2';   // the «ألعاب» set (phone-07..10) from capture.mjs games2; skips the feature graphic
+const SET = IOS2 ? [
+  ['01-home', 'home', 'سهرة أسئلة وضحك مع صحابك', 'فرق ضد فرق على موبايل واحد أو أونلاين'],
+  ['02-image', 'q-emoji', 'أسئلة عن مصر وأيامها', 'صور وأكل الشارع والأفلام والكورة'],
+  ['03-duel', 'duel', '١ ضد ١ مع صاحبك', 'ابعتله لينك، أو العب مع صحاب جداد'],
+  ['04-show', 'show', 'سهرة الليلة لايف كل يوم', 'مسابقة الساعة ١٠ مع ناس من كل مصر'],
+  ['05-fun', 'fun', 'ضحك ١ ضد ١', 'فوازير، اكدب عليّا، ارسم وخمّن… وألعاب تانية'],
+  ['06-games', 'games', 'ألعاب زمان في موبايلك', 'البلي والنحلة والدومينو وألعاب تانية كتير'],
+  ['07-carrom', '../raw-ios/g-carrom', 'كيرم ودومينو وبصرة… ثري دي', 'العب ضد الكمبيوتر أو مع صاحبك'],
+  ['08-emoji', 'q-image', 'إيموجي وصح ولا غلط', 'كل سؤال بطريقة مختلفة'],
+  ['09-categories', 'categories', 'أكتر من ٣٠٠ فئة', 'اختاروا اللي بتحبوه، وكل سهرة غير التانية'],
+  ['10-news', 'news', 'جورنال سهرة كل يوم', 'نكت وفوازير وتحديات جديدة كل يوم'],
+] : GAMES ? [
+  ['07-games', 'g-street', 'ألعاب زمان: الحارة كلها في موبايلك', 'البلي والنحلة والدومينو وألعاب تانية كتير'],
+  ['08-nibla', 'g-nibla', 'الكيرم والبلية والنبلة… ثري دي', 'العب ضد الكمبيوتر أو مع صاحبك'],
+  ['09-domino', 'g-domino', 'دومينو وبصرة وكومي مع صحابك', 'على موبايل واحد أو أونلاين'],
+  ['10-chairs', 'g-chairs', 'العبها أونلاين مع صاحبك', 'ابعتله لينك، أو العب مع صحاب جداد'],
+] : [
   ['01-home', 'home', 'سهرة أسئلة وضحك مع صحابك', 'فرق ضد فرق على موبايل واحد أو أونلاين'],
   ['02-image', 'q-emoji', 'صور وأسئلة عن مصر وأيامها', 'أكل الشارع، الأفلام، الكورة، والتاريخ'],
   ['03-emoji', 'q-image', 'إيموجي وصح ولا غلط', 'كل سؤال بطريقة مختلفة'],
@@ -46,6 +64,7 @@ for (const [out, raw, h1, sub] of SET) {
   await render(`<!doctype html><html lang="ar"><head><meta charset="utf-8"><style>${css()}</style></head><body><div class="wrap"><h1>${h1}</h1><p>${sub}</p><div class="phone"><img src="${img}"></div></div></body></html>`,
     path.join(here, OUT, `phone-${out}.png`), W, H);
 }
+if (GAMES) { fs.rmSync(path.join(here, '.tmp.html'), { force: true }); console.log('done'); edge.kill(); ws.close(); process.exit(0); }
 const logo = pathToFileURL(path.join(here, '..', 'assets', 'icon-only.png')).href;
 await render(`<!doctype html><html lang="ar"><head><meta charset="utf-8"><style>@import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Alexandria:wght@700&display=swap');
 html,body{margin:0;width:1024px;height:500px;overflow:hidden}body{background:radial-gradient(90% 120% at 75% 30%,#4a35b0,#120d24 70%);direction:rtl;font-family:Alexandria,sans-serif;display:flex;align-items:center;gap:48px;padding:0 70px;box-sizing:border-box}
