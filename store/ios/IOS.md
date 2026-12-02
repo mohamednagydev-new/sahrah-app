@@ -89,7 +89,7 @@ To take them again: `RAWDIR=raw-ios-2612 IOS=1 APPV=2.2 node capture.mjs https:/
 ## D. Age rating questionnaire (expected result: 13+)
 - Violence, sexual content, profanity, horror, drugs/alcohol/tobacco, medical: **None**.
 - **Gambling** (real money): **No**. **Simulated gambling**: **No** (the card games have no bets or money; points only).
-- **Contests**: **Yes, infrequent** (the Friday final of «سهرة الليلة» gives purchase vouchers to the winners: see E.3).
+- **Contests**: **None** (owner 2 Dec 2026: no prizes for a long time; prize.on stays off, and the app then says nothing about prizes). If prizes come back: answer «Yes, infrequent» and keep the «Apple مش راعية» line in the rules.
 - **User-generated content**: **Yes** (players' questions, drawings, reels, chat). Every item is reviewed or filtered and can be reported.
 - **Messaging and chat**: **Yes** (filtered: numbers, links and accounts are blocked; report + block in every chat).
 - **Advertising**: **Yes** (AdMob, non-personalised) once the iOS ad ids exist.
@@ -139,8 +139,7 @@ Apple checks these and Google doesn't. Each one is a common reason for rejection
    the install cards (AppInstall «نزّل من جوجل بلاي», AppSoon), the update cards (AppUpdate, ForceUpdate «حدّثها من Google
    Play»), MicHelp, «⭐ قيّمنا على جوجل بلاي» (RateRow, and the support message in Messages), and the terms page line about
    «تطبيق أندرويد». On iPhone they are hidden, or point to the App Store / Apple's in-app rating (the plugin is already in the app).
-3. **The Friday prizes (5.3):** the rules must be inside the app (the /prizes page), with one line saying that Apple is not a
-   sponsor and has nothing to do with the contest, and the prizes are ours. No entry fee, nothing bought to take part (true today).
+3. **Prizes (5.3): not needed now.** Prizes are off and the app shows no word about them. The «Apple مش راعية» line is already in the rules for the day they come back.
 4. **Notifications on iPhone:** GoogleService-Info.plist + the APNs key in Firebase + the Push entitlement. The server already
    sends through FCM, so nothing changes there.
 5. **Links open the app (owner rule 30 Nov):** an `apple-app-site-association` file on the site and the Associated Domains
@@ -157,7 +156,6 @@ Apple checks these and Google doesn't. Each one is a common reason for rejection
 phone, or «١ ضد ١» to play a friend. Optional sign-in (Apple / Google / email) saves games and enables friends and chat.
 A live quiz («سهرة الليلة») runs every night at 10 pm Cairo time (UTC+2); outside that time the page shows a countdown.
 Chat is filtered (phone numbers, links and accounts are blocked) and every chat and user post has report and block.
-The Friday final gives vouchers to the top players; it is free to enter, sponsored by us, and Apple is not involved.
 Content is our own; the app is the native client of our service at sahrah.geddo.online, with native push notifications,
 Sign in with Apple, offline handling and native navigation.
 Demo: no special account needed.
