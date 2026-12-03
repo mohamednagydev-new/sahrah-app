@@ -73,7 +73,7 @@
 	<true/>
 	<!-- iOS ads are not turned on yet: this is Google's TEST app id so the SDK never fails at launch. Replace it with the iOS AdMob app id when ads go live on iPhone (the web app only starts ads on Android for now). -->
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-2789932744268807~3938250040</string>
 	<!-- iOS 1.0: AppDelegate hands the APNs token to Firebase Messaging itself (no method swizzling) -->
 	<key>FirebaseAppDelegateProxyEnabled</key>
 	<false/>

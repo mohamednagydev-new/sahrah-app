@@ -1,7 +1,7 @@
 {
   "name": "sahrah-app",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "«سهرة وتسالي» native shell (Capacitor): the live game at sahrah.geddo.online in a real Android / iOS app",
   "scripts": {
     "sync": "cap sync",
